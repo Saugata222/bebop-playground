@@ -2436,7 +2436,7 @@ body[data-theme=dark] .por-shell--detail{--por-detail-bg:var(--por-bg);--por-bor
 .por-pdphead>.por-logo.placeholder img{width:20px;height:20px}
 .por-pdphead>.por-logo.placeholder{background:var(--por-selected)}
 .por-pdp .por-icon-button,.por-shell--detail .por-topbar .por-icon-button{border-radius:var(--f-radius-atomic-circular)}
-.por-pdp--skill .por-pdphead{min-height:48px}
+.por-pdp--skill .por-pdphead{min-height:48px;padding-bottom:32px;border-bottom:1px solid var(--por-border)}
 .por-pdp--skill>.por-pdphead+p{margin-top:32px}
 .por-pdp .por-meta{margin:32px 0;padding:32px 0 24px;gap:12px 24px;flex-wrap:wrap}
 .por-pdp .por-meta>div{min-width:0}
@@ -4644,9 +4644,10 @@ function mountIdeal(assets) {
       <footer class="por-legal">By using ${escape(title)}, you agree to the <a href="#privacy" data-policy="privacy policy">privacy policy</a>, <a href="#terms" data-policy="terms of use">terms of use</a>, and <a href="#permissions" data-policy="permissions">permissions</a>.</footer></article>`;
     }
     function connectionReminder(p) {
-        if (!selected(p) || !p.connectors?.length || p.connectors.some(connector => connected(p, connector)) || connectionReminderDismissed)
+        if (!selected(p) || !p.connectors?.length || p.connectors.some(connector => connected(p, connector)) || connectionReminderDismissed || connectionFlow?.pluginId === p.id && connectionFlow.acquiring)
             return '';
-        return `<section class="por-connection-reminder" role="status" aria-label="Connect a plugin account" data-figma-node="2119:238480">${icon('connection-reminder-info')}<p>Connect an account below to use this plugin’s connected data and tools.</p><button data-action="dismiss-connection-reminder" aria-label="Dismiss connection reminder">${icon('connection-reminder-dismiss')}</button></section>`;
+        const account = p.connectors.length === 1 ? 'your ' + p.name + ' account' : 'an account';
+        return `<section class="por-connection-reminder" role="status" aria-label="Connect a plugin account" data-figma-node="2119:238480">${icon('connection-reminder-info')}<p>Connect ${escape(account)} below to use its data and tools in Copilot.</p><button data-action="dismiss-connection-reminder" aria-label="Dismiss connection reminder">${icon('connection-reminder-dismiss')}</button></section>`;
     }
     function mentionArtwork(mention) {
         if (!mention.pluginId)
@@ -6257,6 +6258,16 @@ function mountIdeal(assets) {
             navigate('detail', id);
             return;
         }
+        if (!selected(p)) {
+            (0, _idealModel_1.porRecordAcquisition)(state, p.id);
+            state.disabled = state.disabled.filter(id => id !== p.id);
+            save();
+            if (error) {
+                renderInPlace();
+                return;
+            }
+        }
+        connectionReminderDismissed = false;
         const connector = p.connectors?.find(connector => !connected(p, connector));
         connectionFlow = { pluginId: id, connectorId: connector?.id || null, phase: 'adding', acquiring: true, ...(skill === undefined ? {} : { skill }) };
         render();
