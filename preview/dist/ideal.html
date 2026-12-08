@@ -2534,6 +2534,7 @@ body[data-theme=dark] .por-shell--detail{--por-detail-bg:var(--por-bg);--por-bor
 .por-try-prompt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-spacing-gap-atomic-large);margin-top:var(--f-spacing-gap-layout-medium)}
 .por-try-prompt{display:flex;align-items:flex-start;gap:var(--f-spacing-gap-atomic-medium);min-width:0;padding:calc(var(--c-promptSuggestions-row-paddingBlock)*2) var(--c-promptSuggestions-row-paddingInline);border:1px solid var(--por-border);border-radius:var(--c-promptSuggestions-row-borderRadius);background:transparent;color:var(--por-fg);text-align:left;font-size:var(--c-promptSuggestions-row-fontSize);line-height:var(--c-promptSuggestions-row-lineHeight);font-weight:625;font-variation-settings:'opsz' 8,'wght' 625}
 .por-try-prompt:hover:not(:disabled){background:var(--por-hover)}
+.por-try-prompts--adding .por-try-prompt:disabled{opacity:1}
 .por-try-prompt>span:last-child{min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .por-try-sparkle-slot{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px}
 .por-try-sparkle{width:12.8px;height:12.8px;flex-shrink:0;transform:scale(1.5625)}
@@ -2669,6 +2670,7 @@ body[data-por-input-modality=keyboard][data-por-keyboard-intent=tab] .por-compos
 body[data-por-input-modality=keyboard] .por-ciq--navigating .por-ciq-row.is-active{background:var(--por-hover);outline:2px solid var(--por-fg);outline-offset:-2px}
 .por-ciq-row>button:first-child{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:8px 12px;border-radius:inherit}
 .por-ciq-row>button:hover{background:transparent}
+.por-ciq-row>button:first-child:disabled{opacity:1;color:var(--por-secondary);cursor:default}
 .por-ciq-row>button:first-child>span:last-child{flex:1;min-width:0}
 .por-ciq-row>button:first-child>span:last-child>span{display:block;font-size:14px;line-height:20px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .por-ciq-row small{display:block;color:var(--por-secondary);font-size:var(--c-ciqMenu-itemSkill-descFontSize);line-height:var(--c-ciqMenu-itemSkill-descLineHeight);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:2px}
@@ -2677,8 +2679,8 @@ body[data-por-input-modality=keyboard] .por-ciq--navigating .por-ciq-row.is-acti
 .por-ciq-row>button[data-ciq-drill]{width:40px;padding:10px;display:flex;align-items:center;justify-content:center;border-radius:0 12px 12px 0;color:var(--por-secondary)}
 .por-ciq-row>button[data-ciq-drill]:hover{background:var(--por-hover)}
 .por-ciq-row>button[data-ciq-drill] .por-icon{width:16px;height:16px;opacity:.65}
-.por-ciq-row>.por-ciq-connect{align-self:center;flex-shrink:0;min-height:var(--c-button-size-small-height);margin-inline-end:var(--c-ciqMenu-item-paddingInline);padding:var(--c-button-size-small-paddingBlock) var(--c-button-size-small-paddingInline);border-radius:var(--c-button-size-small-borderRadius);background:var(--por-soft);color:var(--por-fg);font-size:var(--c-button-size-small-fontSize);line-height:var(--c-button-size-small-lineHeight);font-weight:420;font-variation-settings:'opsz' 8,'wght' 420;white-space:nowrap}
-.por-ciq-row>.por-ciq-connect:hover{background:var(--por-selected)}
+.por-ciq-row>.por-ciq-cta{align-self:center;flex-shrink:0;min-height:var(--c-button-size-small-height);margin-inline-end:var(--c-ciqMenu-item-paddingInline);padding:var(--c-button-size-small-paddingBlock) var(--c-button-size-small-paddingInline);border-radius:var(--c-button-size-small-borderRadius);background:var(--por-soft);color:var(--por-fg);font-size:var(--c-button-size-small-fontSize);line-height:var(--c-button-size-small-lineHeight);font-weight:420;font-variation-settings:'opsz' 8,'wght' 420;white-space:nowrap}
+.por-ciq-row>.por-ciq-cta:hover{background:var(--por-selected)}
 .por-ciq-parent{display:flex;align-items:center;gap:8px;min-height:54px;border-bottom:1px solid var(--por-border);padding:6px 12px}
 .por-ciq-parent small{display:block;font-size:12px;line-height:16px;color:var(--por-secondary)}
 .por-ciq-parent+.por-ciq-list{padding-top:4px}
@@ -2699,6 +2701,8 @@ body[data-por-input-modality=keyboard] .por-ciq--navigating .por-ciq-row.is-acti
 }
 .por-connection-toast{top:auto;right:24px;bottom:30px;width:350px;height:58px;padding:16px;border:1px solid color-mix(in srgb,var(--por-fg) 13%,transparent);border-radius:24px;align-items:center;gap:8px;box-shadow:0 0 2px #0000001a,0 8px 16px #00000008,0 16px 32px #0000000f}
 .por-connection-toast--redirect{height:92px;align-items:flex-start}
+.por-connection-toast.por-added-toast{bottom:72px}
+body[data-theme=dark] .por-added-toast [data-action=dismiss-toast] .por-notification-glyph{filter:invert(1)}
 .por-notification-icon{width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .por-notification-glyph,.por-connection-toast button>.por-notification-glyph{width:16px;height:16px;flex-shrink:0}
 .por-connection-toast strong{display:block;font-size:14px;line-height:20px;font-weight:420;font-variation-settings:'opsz' 8,'wght' 420;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4244,9 +4248,11 @@ function mountIdeal(assets) {
         { id: 'connectMessage', label: 'Connect message', description: 'Show detail-page messages for unverified, expired and unconnected accounts.' },
         { id: 'connectorManagement', label: 'Connector Management', description: 'Open full-page tool permissions from Manage or the connected connector card.' },
         { id: 'composerNudge', label: 'Composer nudge', description: 'Suggest enabling disabled plugins named in the draft and turn enabled names into invocations.' },
+        { id: 'ciqUpdated', label: 'CIQ updated', description: 'Show disabled and unacquired plugins, plugin-first search, and Add, Enable, Connect or Reconnect actions in Add content and @mentions.' },
     ];
     const variantKey = 'ideal:variants:1';
-    let variants = { storeBanner: true, signInToast: true, connectMessage: true, connectorManagement: true, composerNudge: true };
+    const defaultVariants = { storeBanner: true, signInToast: true, connectMessage: true, connectorManagement: true, composerNudge: true, ciqUpdated: true };
+    let variants = { ...defaultVariants };
     let variantError = '';
     try {
         const raw = localStorage.getItem(variantKey);
@@ -4266,7 +4272,7 @@ function mountIdeal(assets) {
     }
     catch (cause) {
         console.error('Ideal variants could not be loaded.', cause);
-        variants = { storeBanner: true, signInToast: true, connectMessage: true, connectorManagement: true, composerNudge: true };
+        variants = { ...defaultVariants };
         variantError = 'Saved variants could not be loaded. All features are on until you choose new settings.';
     }
     let view = new URLSearchParams(location.search).get('view') || 'directory';
@@ -4812,7 +4818,8 @@ function mountIdeal(assets) {
     }
     function tryPromptsSection(p) {
         const restricted = (0, _idealModel_1.porRequiresAccess)(p);
-        return `<section class="por-pdpsection por-try-prompts" aria-label="Try these prompts" data-figma-node="2149:422440"><h2>Try these prompts</h2><p>${restricted ? 'Your organization must provide access before you can try this plugin.' : selected(p) ? 'Start a new chat with this plugin.' : 'Trying these prompts will also add the plugin.'}</p><div class="por-try-prompt-grid">${pluginPrompts(p).slice(0, 4).map(([, prompt], index) => `<button class="por-try-prompt" data-try-prompt="${index}" data-plugin="${p.id}" title="${escape(prompt)}" ${restricted ? 'disabled' : ''}><span class="por-try-sparkle-slot">${icon('try-prompt-sparkle', 'por-try-sparkle')}</span><span>${escape(prompt)}</span></button>`).join('')}</div></section>`;
+        const pending = connectionFlow?.pluginId === p.id && connectionFlow.tryPrompt !== undefined;
+        return `<section class="por-pdpsection por-try-prompts${pending ? ' por-try-prompts--adding' : ''}" aria-label="Try these prompts" data-figma-node="2149:422440"><h2>Try these prompts</h2><p>${restricted ? 'Your organization must provide access before you can try this plugin.' : selected(p) ? 'Start a new chat with this plugin.' : 'Trying these prompts will also add the plugin.'}</p><div class="por-try-prompt-grid">${pluginPrompts(p).slice(0, 4).map(([, prompt], index) => `<button class="por-try-prompt" data-try-prompt="${index}" data-plugin="${p.id}" title="${escape(prompt)}" ${restricted || acquiring(p) ? 'disabled' : ''}><span class="por-try-sparkle-slot">${icon('try-prompt-sparkle', 'por-try-sparkle')}</span><span>${escape(prompt)}</span></button>`).join('')}</div></section>`;
     }
     function details() {
         const p = find();
@@ -5064,12 +5071,12 @@ function mountIdeal(assets) {
         if (!ciq)
             return [];
         const entry = (p, kind, itemId, label, description) => ({ key: `${p.id}:${kind}:${itemId}`, pluginId: p.id, kind, itemId, label, description });
-        const available = _idealModel_1.porCatalog.filter(p => selected(p) && enabled(p) && !(0, _idealModel_1.porRequiresAccess)(p));
+        const available = _idealModel_1.porCatalog.filter(p => selected(p) && (variants.ciqUpdated || enabled(p)) && !(0, _idealModel_1.porRequiresAccess)(p));
         const query = ciq.pluginId && ciq.query.toLocaleLowerCase().startsWith(ciq.parentQuery.toLocaleLowerCase()) ? ciq.query.slice(ciq.parentQuery.length) : ciq.query;
         let entries = [];
         if (ciq.pluginId) {
             const p = find(ciq.pluginId);
-            if (!available.some(plugin => plugin.id === p.id))
+            if (!enabled(p) || !available.some(plugin => plugin.id === p.id))
                 return [];
             entries = [
                 ...(p.connectors || []).map(item => entry(p, 'Connector', item.id, item.name, item.description)),
@@ -5083,7 +5090,7 @@ function mountIdeal(assets) {
                     const singleAgent = p.agents?.length === 1 && !p.connectors?.length && !p.skills?.length;
                     const singleSkill = p.skills?.length === 1 && !p.connectors?.length && !p.agents?.length;
                     const parent = entry(p, singleAgent ? 'Agent' : singleSkill ? 'Skill' : 'Plugin', singleAgent ? p.agents[0].id : singleSkill ? '0' : '', p.name, p.description);
-                    const connectors = query.trim() && !(0, _idealModel_1.porMatches)(query, parent.label, parent.description, parent.kind) ?
+                    const connectors = variants.ciqUpdated && enabled(p) && query.trim() && !(0, _idealModel_1.porMatches)(query, parent.label, parent.description, parent.kind) ?
                         (p.connectors || []).filter(connector => (0, _idealModel_1.porMatches)(query, p.name, connector.name, connector.description)) : [];
                     return connectors.length ? connectors.map(connector => entry(p, 'Connector', connector.id, connector.name, connector.description)) : [parent];
                 }));
@@ -5092,13 +5099,17 @@ function mountIdeal(assets) {
                 entries.push(...outputs.map(item => ({ key: 'file:' + item.id, pluginId: null, kind: 'File', itemId: item.id, label: item.title, description: item.type + ' · ' + item.owner })));
             if (ciqTab === 'All' || ciqTab === 'Chats')
                 entries.push(...recent.map((label, index) => ({ key: 'chat:' + index, pluginId: null, kind: 'Chat', itemId: String(index), label, description: 'Sample conversation' })));
+            if (variants.ciqUpdated && (ciqTab === 'All' || ciqTab === 'Plugins & Agents'))
+                entries.push(..._idealModel_1.porCatalog
+                    .filter(p => !selected(p) && !(0, _idealModel_1.porRequiresAccess)(p))
+                    .map(p => entry(p, 'Plugin', '', p.name, p.description)));
         }
         const matchingPackages = new Set(ciq.pluginId ? [] : (0, _idealModel_1.porFilter)(query, ['Agents', 'Skills', 'Connectors']).map(p => p.id));
         return entries.filter(item => (0, _idealModel_1.porMatches)(query, item.label, item.description, item.kind) ||
             item.pluginId !== null && (item.kind === 'Connector' ? (0, _idealModel_1.porMatches)(query, find(item.pluginId).name) : matchingPackages.has(item.pluginId)));
     }
     function mentionConnectionAction(item) {
-        if (item.kind !== 'Connector' || !item.pluginId)
+        if (!variants.ciqUpdated || item.kind !== 'Connector' || !item.pluginId)
             return null;
         const p = find(item.pluginId), connector = source(p, item.itemId);
         if (connected(p, connector))
@@ -5106,17 +5117,20 @@ function mountIdeal(assets) {
         return (0, _idealModel_1.porNeedsReconnect)(state.connections[(0, _idealModel_1.porConnectionKey)(p, connector)]) ? 'Reconnect' : 'Connect';
     }
     function closeCIQ() {
+        const wasOpen = Boolean(ciq);
         ciq = null;
         document.getElementById('porCIQ')?.remove();
         const editor = document.getElementById('porDraft');
         editor?.setAttribute('aria-expanded', 'false');
         editor?.removeAttribute('aria-activedescendant');
+        if (wasOpen && variants.ciqUpdated)
+            updateDisabledPluginBanners();
     }
     function canDrillCIQ(item) {
         if (item.kind !== 'Plugin' || !item.pluginId)
             return false;
         const p = find(item.pluginId);
-        return (p.agents?.length || 0) + (p.connectors?.length || 0) + (p.skills?.length || 0) > 1;
+        return selected(p) && enabled(p) && (p.agents?.length || 0) + (p.connectors?.length || 0) + (p.skills?.length || 0) > 1;
     }
     function positionCIQ() {
         const picker = document.getElementById('porCIQ');
@@ -5143,9 +5157,13 @@ function mountIdeal(assets) {
             `<div class="por-ciq-tabs"><div role="tablist" aria-label="Mention categories">${ciqTabs.map(tab => `<button role="tab" data-ciq-tab="${tab}" aria-selected="${ciqTab === tab}" tabindex="${ciqTab === tab ? 0 : -1}">${escape(tab)}</button>`).join('')}</div><button data-ciq-next-tab aria-label="Next mention category">${icon('right')}</button></div>`;
         const rows = entries.map((item, index) => {
             const connectAction = mentionConnectionAction(item);
-            return `<div class="por-ciq-row ${index === ciq.active ? 'is-active' : ''}" role="option" aria-selected="${index === ciq.active}" id="porCIQOption${index}" data-ciq-index="${index}"><button data-ciq-select="${index}" tabindex="-1" aria-label="${connectAction || 'Attach'} ${escape(item.label)} ${item.kind.toLowerCase()}">${mentionArtwork(item)}<span><span>${escape(item.label)}</span><small>${escape((item.kind === 'Connector' ? '' : item.kind + ': ') + item.description)}</small></span></button>${connectAction ? `<button class="por-ciq-connect" data-ciq-connect="${index}" tabindex="-1" aria-label="${connectAction} ${escape(item.label)}">${connectAction}</button>` : ''}${canDrillCIQ(item) ? `<button data-ciq-drill="${escape(item.pluginId)}" tabindex="-1" aria-label="Browse ${escape(item.label)} agents, connectors and skills">${icon('right')}</button>` : ''}</div>`;
+            const plugin = item.pluginId ? find(item.pluginId) : null;
+            const turnedOff = Boolean(plugin && selected(plugin) && !enabled(plugin));
+            const unacquired = plugin !== null && !selected(plugin);
+            const rowAction = unacquired ? 'Add' : connectAction || 'Attach';
+            return `<div class="por-ciq-row ${index === ciq.active ? 'is-active' : ''}" role="option" aria-selected="${index === ciq.active}" id="porCIQOption${index}" data-ciq-index="${index}" ${turnedOff ? 'data-ciq-off="true"' : ''} ${unacquired ? 'data-ciq-unacquired="true"' : ''}><button data-ciq-select="${index}" tabindex="-1" ${turnedOff ? 'disabled' : ''} aria-label="${turnedOff ? escape(item.label) + ', turned off' : rowAction + ' ' + escape(item.label) + ' ' + item.kind.toLowerCase()}">${mentionArtwork(item)}<span><span>${escape(item.label)}</span><small>${turnedOff ? 'Turned off' : escape((item.kind === 'Connector' ? '' : item.kind + ': ') + item.description)}</small></span></button>${turnedOff ? plugin && !(0, _idealModel_1.porPreventDisable)(plugin) ? `<button class="por-ciq-cta" data-ciq-enable="${index}" tabindex="-1" aria-label="Enable ${escape(item.label)}">Enable</button>` : '' : unacquired ? `<button class="por-ciq-cta" data-ciq-add="${index}" tabindex="-1" aria-label="Add ${escape(item.label)}">Add</button>` : connectAction ? `<button class="por-ciq-cta" data-ciq-connect="${index}" tabindex="-1" aria-label="${connectAction} ${escape(item.label)}">${connectAction}</button>` : ''}${canDrillCIQ(item) ? `<button data-ciq-drill="${escape(item.pluginId)}" tabindex="-1" aria-label="Browse ${escape(item.label)} agents, connectors and skills">${icon('right')}</button>` : ''}</div>`;
         }).join('');
-        const html = `<section id="porCIQ" class="por-ciq" aria-label="Mention picker">${header}<div class="por-ciq-list" id="porCIQList" role="listbox" aria-label="${parent ? escape(parent.name) + ' contents' : 'Mention suggestions'}">${rows || `<p class="por-ciq-empty">${ciq.query ? 'No matches for “' + escape(ciq.query) + '”.' : 'No ' + escape(ciqTab.toLowerCase()) + ' in this local sample.'}<span>${ciqTab === 'Plugins & Agents' ? 'Added, enabled plugins appear here.' : 'Try another category or search.'}</span></p>`}</div><footer><span><kbd>↑</kbd><kbd>↓</kbd> Navigate items</span>${parent ? '' : '<span><kbd>ctrl</kbd> + <kbd>←</kbd><kbd>→</kbd> Change filter</span>'}<span><kbd>↵</kbd> Select</span></footer><span class="por-sr-only" role="status">${entries.length} suggestions${parent ? ' in ' + escape(parent.name) : ''}</span></section>`;
+        const html = `<section id="porCIQ" class="por-ciq" aria-label="Mention picker">${header}<div class="por-ciq-list" id="porCIQList" role="listbox" aria-label="${parent ? escape(parent.name) + ' contents' : 'Mention suggestions'}">${rows || `<p class="por-ciq-empty">${ciq.query ? 'No matches for “' + escape(ciq.query) + '”.' : 'No ' + escape(ciqTab.toLowerCase()) + ' in this local sample.'}<span>${ciqTab === 'Plugins & Agents' ? variants.ciqUpdated ? 'Added plugins appear first. Enable turned-off plugins to mention them, or add an available plugin.' : 'Added, enabled plugins appear here.' : 'Try another category or search.'}</span></p>`}</div><footer><span><kbd>↑</kbd><kbd>↓</kbd> Navigate items</span>${parent ? '' : '<span><kbd>ctrl</kbd> + <kbd>←</kbd><kbd>→</kbd> Change filter</span>'}<span><kbd>↵</kbd> Select</span></footer><span class="por-sr-only" role="status">${entries.length} suggestions${parent ? ' in ' + escape(parent.name) : ''}</span></section>`;
         const existing = document.getElementById('porCIQ');
         if (existing)
             existing.outerHTML = html;
@@ -5162,6 +5180,8 @@ function mountIdeal(assets) {
             editor.removeAttribute('aria-activedescendant');
         positionCIQ();
         document.getElementById('porCIQList').scrollTop = ciq.scroll;
+        if (variants.ciqUpdated)
+            updateDisabledPluginBanners();
     }
     function updateCIQ() {
         const selection = draftSelection();
@@ -5190,9 +5210,31 @@ function mountIdeal(assets) {
         const item = ciqEntries()[index];
         if (!item)
             return;
-        if (item.pluginId && (!selected(find(item.pluginId)) || !enabled(find(item.pluginId)) || (0, _idealModel_1.porRequiresAccess)(find(item.pluginId)))) {
-            closeCIQ();
-            return;
+        let addedPlugin = null;
+        if (item.pluginId) {
+            const p = find(item.pluginId);
+            if ((0, _idealModel_1.porRequiresAccess)(p) || selected(p) && !enabled(p))
+                return;
+            if (!selected(p)) {
+                if (!variants.ciqUpdated) {
+                    closeCIQ();
+                    return;
+                }
+                const previous = { added: [...state.added], acquisitionOrder: [...state.acquisitionOrder], disabled: [...state.disabled] };
+                const picker = { ...ciq };
+                (0, _idealModel_1.porRecordAcquisition)(state, p.id);
+                state.disabled = state.disabled.filter(id => id !== p.id);
+                save();
+                if (error) {
+                    Object.assign(state, previous);
+                    renderInPlace();
+                    ciq = picker;
+                    placeDraftCaret(picker.end);
+                    renderCIQ();
+                    return;
+                }
+                addedPlugin = p;
+            }
         }
         if (mentionConnectionAction(item) && item.pluginId) {
             if (connectionFlow)
@@ -5207,6 +5249,28 @@ function mountIdeal(assets) {
         }
         const { start, end } = ciq;
         insertMention(item, start, end);
+        if (addedPlugin)
+            pluginAddedNotification(addedPlugin);
+    }
+    function enableMention(index) {
+        if (!variants.ciqUpdated || !ciq)
+            return;
+        const item = ciqEntries()[index];
+        if (!item?.pluginId)
+            return;
+        const plugin = find(item.pluginId);
+        if (!selected(plugin) || enabled(plugin) || (0, _idealModel_1.porPreventDisable)(plugin))
+            return;
+        const previous = state.disabled;
+        state.disabled = previous.filter(id => id !== plugin.id);
+        save();
+        if (error) {
+            state.disabled = previous;
+            toast('Changes could not be saved', error);
+            return;
+        }
+        insertMention(item, ciq.start, ciq.end);
+        updateDisabledPluginBanners();
     }
     function insertMention(item, start, end) {
         const agentSelection = item.kind === 'Agent';
@@ -5617,11 +5681,16 @@ function mountIdeal(assets) {
             }
         }
     }
+    function disabledPluginMatches() {
+        if (!variants.composerNudge || variants.ciqUpdated && ciq)
+            return [];
+        return (0, _idealModel_1.porDisabledPluginMatches)(variants.ciqUpdated ? draft.replace(/(^|\s)@[^@\n]*/g, ' ') : draft, state);
+    }
     function updateDisabledPluginBanners(debounce = false) {
         clearTimeout(disabledPluginTimer);
         if (!['home', 'agent'].includes(view))
             return;
-        const matches = variants.composerNudge ? (0, _idealModel_1.porDisabledPluginMatches)(draft, state) : [];
+        const matches = disabledPluginMatches();
         for (const id of dismissedDisabledPlugins)
             if (!matches.some(plugin => plugin.id === id))
                 dismissedDisabledPlugins.delete(id);
@@ -6302,7 +6371,16 @@ function mountIdeal(assets) {
         if (!useToast)
             return;
         const name = p.connectors?.length === 1 ? p.name : connector.name;
-        toast(redirecting ? 'Redirecting to ' + name : name + ' is now connected', redirecting ? `Let Copilot securely ${connector.access === 'read' ? 'read' : 'read and write'} your content from ${name}.` : '', !redirecting, redirecting ? 1000 : 5000);
+        capabilityNotification(redirecting ? 'Redirecting to ' + name : name + ' is now connected', redirecting ? `Let Copilot securely ${connector.access === 'read' ? 'read' : 'read and write'} your content from ${name}.` : '', redirecting);
+    }
+    function pluginAddedNotification(p) {
+        if (['detail', 'skill', 'permissions'].includes(view))
+            return;
+        capabilityNotification(p.name + ' is now added', '');
+        document.getElementById('porToast').classList.add('por-added-toast');
+    }
+    function capabilityNotification(title, message, redirecting = false) {
+        toast(title, message, !redirecting, redirecting ? 1000 : 5000);
         const host = document.getElementById('porToast');
         host.classList.add('por-connection-toast');
         if (redirecting)
@@ -6414,7 +6492,7 @@ function mountIdeal(assets) {
             if (connector)
                 connectionNotification(p, connector, false, flow.signInToast);
             else
-                toast(p.name + ' was added', '', true);
+                pluginAddedNotification(p);
             return;
         }
         const scrollTop = app.querySelector('.por-main')?.scrollTop || 0;
@@ -6428,7 +6506,7 @@ function mountIdeal(assets) {
         if (connector)
             connectionNotification(p, connector, false, flow.signInToast);
         else
-            toast(p.name + ' was added', '', true);
+            pluginAddedNotification(p);
     }
     function startConnectionRedirect() {
         const flow = connectionFlow;
@@ -6614,6 +6692,8 @@ function mountIdeal(assets) {
         }, connector?.auth === 'none' ? 500 : 600);
     }
     function tryPluginPrompt(id, index) {
+        if (connectionFlow)
+            return;
         const p = find(id);
         const prompt = pluginPrompts(p)[index]?.[1];
         if (!prompt)
@@ -6622,20 +6702,37 @@ function mountIdeal(assets) {
             toast('Access required', 'Your organization must provide access to this plugin.');
             return;
         }
-        if (!selected(p)) {
+        const openChat = () => {
+            invoke(p.id, undefined, undefined, true);
+            draft = prompt;
+            renderInPlace();
+            placeDraftCaret(draft.length);
+            rememberChat();
+        };
+        if (selected(p)) {
+            openChat();
+            return;
+        }
+        const flow = { pluginId: p.id, connectorId: null, phase: 'adding', acquiring: true, signInToast: false, tryPrompt: index };
+        connectionFlow = flow;
+        renderInPlace();
+        updateSourceDescriptions();
+        connectionTimer = setTimeout(() => {
+            if (connectionFlow !== flow)
+                return;
+            connectionFlow = null;
+            const previous = { added: [...state.added], acquisitionOrder: [...state.acquisitionOrder], disabled: [...state.disabled] };
             (0, _idealModel_1.porRecordAcquisition)(state, p.id);
             state.disabled = state.disabled.filter(value => value !== p.id);
             save();
             if (error) {
+                Object.assign(state, previous);
                 renderInPlace();
                 return;
             }
-        }
-        invoke(p.id, undefined, undefined, true);
-        draft = prompt;
-        renderInPlace();
-        placeDraftCaret(draft.length);
-        rememberChat();
+            openChat();
+            pluginAddedNotification(p);
+        }, 1500);
     }
     app.addEventListener('input', event => {
         const input = event.target;
@@ -6847,8 +6944,12 @@ function mountIdeal(assets) {
         const el = target.closest('button,a');
         if (!el)
             return;
-        if (el.dataset.ciqSelect !== undefined || el.dataset.ciqConnect !== undefined) {
-            selectMention(Number(el.dataset.ciqConnect ?? el.dataset.ciqSelect));
+        if (el.dataset.ciqEnable !== undefined) {
+            enableMention(Number(el.dataset.ciqEnable));
+            return;
+        }
+        if (el.dataset.ciqSelect !== undefined || el.dataset.ciqConnect !== undefined || el.dataset.ciqAdd !== undefined) {
+            selectMention(Number(el.dataset.ciqAdd ?? el.dataset.ciqConnect ?? el.dataset.ciqSelect));
             return;
         }
         if (ciq && el.dataset.ciqDrill) {
@@ -7230,7 +7331,7 @@ function mountIdeal(assets) {
             return;
         }
         if (name === 'enable-detected-plugin' || name === 'dismiss-disabled-plugin') {
-            const plugin = variants.composerNudge ? (0, _idealModel_1.porDisabledPluginMatches)(draft, state).find(plugin => plugin.id === el.dataset.plugin) : undefined;
+            const plugin = disabledPluginMatches().find(plugin => plugin.id === el.dataset.plugin);
             if (!plugin) {
                 updateDisabledPluginBanners();
                 return;
@@ -8095,7 +8196,8 @@ function mountIdeal(assets) {
         host.style.top = Math.min(rect.top, innerHeight - host.offsetHeight - 12) + 'px';
     }
     document.addEventListener('click', event => {
-        if (!event.composedPath().some(node => node instanceof HTMLElement && node.classList.contains('por-composer-anchor')))
+        if (!event.composedPath().some(node => node instanceof HTMLElement &&
+            (node.classList.contains('por-composer-anchor') || node.classList.contains('por-variants'))))
             closeCIQ();
         const menu = document.getElementById('porMenu');
         const fromMenu = event.composedPath().some(node => node instanceof HTMLElement && node.id === 'porMenu');
@@ -8119,7 +8221,22 @@ function mountIdeal(assets) {
                     document.getElementById('porDraft').focus();
                     return;
                 }
+                if (active.hasAttribute('data-ciq-enable') && ['Enter', ' '].includes(event.key))
+                    return;
                 if (event.key === 'Tab') {
+                    const enable = app.querySelector(`#porCIQOption${ciq.active} [data-ciq-enable]`);
+                    if (active.id === 'porDraft' && enable && !event.shiftKey) {
+                        event.preventDefault();
+                        enable.focus();
+                        return;
+                    }
+                    if (active.hasAttribute('data-ciq-enable')) {
+                        document.getElementById('porDraft').focus({ preventScroll: true });
+                        if (event.shiftKey) {
+                            event.preventDefault();
+                            return;
+                        }
+                    }
                     closeCIQ();
                     return;
                 }
@@ -8316,7 +8433,7 @@ function mountIdeal(assets) {
     const variantHost = document.createElement('aside');
     variantHost.className = 'por-variants';
     variantHost.setAttribute('aria-label', 'Prototype variants');
-    variantHost.innerHTML = `<button type="button" class="bv-chip" id="porVariantsToggle" aria-expanded="false" aria-controls="porVariantsPanel" title="Variants (press V)">Variants <span class="bv-chip__count">5</span></button><section class="bv-panel" id="porVariantsPanel" aria-label="Variants"><h2 class="bv-panel__title">Variants<button type="button" class="bv-panel__close" aria-label="Close variants">${icon('close')}</button></h2><div class="por-variant-list" role="group" aria-label="Ideal variants">${variantOptions.map(option => `<label title="${escape(option.description)}"><input type="checkbox" data-ideal-variant="${option.id}" ${variants[option.id] ? 'checked' : ''}><span>${option.label}</span></label>`).join('')}</div><p id="porVariantStatus" role="${variantError ? 'alert' : 'status'}">${escape(variantError)}</p></section>`;
+    variantHost.innerHTML = `<button type="button" class="bv-chip" id="porVariantsToggle" aria-expanded="false" aria-controls="porVariantsPanel" title="Variants (press V)">Variants <span class="bv-chip__count">${variantOptions.length}</span></button><section class="bv-panel" id="porVariantsPanel" aria-label="Variants"><h2 class="bv-panel__title">Variants<button type="button" class="bv-panel__close" aria-label="Close variants">${icon('close')}</button></h2><div class="por-variant-list" role="group" aria-label="Ideal variants">${variantOptions.map(option => `<label title="${escape(option.description)}"><input type="checkbox" data-ideal-variant="${option.id}" ${variants[option.id] ? 'checked' : ''}><span>${option.label}</span></label>`).join('')}</div><p id="porVariantStatus" role="${variantError ? 'alert' : 'status'}">${escape(variantError)}</p></section>`;
     document.body.append(variantHost);
     const variantToggle = variantHost.querySelector('#porVariantsToggle');
     const variantPanel = variantHost.querySelector('#porVariantsPanel');
@@ -8362,6 +8479,7 @@ function mountIdeal(assets) {
             status.textContent = variantError;
             return;
         }
+        const activeMentionKey = option.id === 'ciqUpdated' && ciq ? ciqEntries()[ciq.active]?.key : undefined;
         variants = next;
         variantError = '';
         const status = variantPanel.querySelector('#porVariantStatus');
@@ -8396,6 +8514,16 @@ function mountIdeal(assets) {
         }
         else if (option.id === 'composerNudge')
             updateDisabledPluginBanners();
+        else if (option.id === 'ciqUpdated') {
+            if (!variants.ciqUpdated && connectionFlow?.mention)
+                cancelConnection();
+            if (ciq) {
+                ciq.active = Math.max(0, ciqEntries().findIndex(item => item.key === activeMentionKey));
+                renderCIQ();
+            }
+            updateDisabledPluginBanners();
+            input.focus({ preventScroll: true });
+        }
     });
     render();
     if (view === 'settings') {
