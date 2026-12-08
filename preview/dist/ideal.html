@@ -2517,6 +2517,7 @@ body:not([data-dark]) .por-main:has(.por-home--standard),.por-main:has(.por-home
 .por-home--standard .por-greeting{letter-spacing:normal}
 .por-home--standard .por-composer{border-color:var(--por-hover)}
 .por-home--standard .por-starters{margin-top:64px}
+.por-home .por-starters:not(.por-starters--plugin){margin-inline-start:var(--f-spacing-padding-tight-left)}
 .por-starters>.por-prompt-lab,body[data-dark] .por-starters>.por-prompt-lab{border-color:transparent;padding-inline:12px}
 .por-approval{position:absolute;inset:auto 0 24px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;line-height:20px;color:var(--por-secondary)}
 .por-approval>span:last-child{display:flex;align-items:center;gap:4px}
@@ -2844,6 +2845,8 @@ body[data-por-input-modality=keyboard] .por-ciq--navigating .por-ciq-row.is-acti
 .por-plus-menu-filters [data-ciq-tab]:hover{background:var(--por-hover)}
 .por-plus-menu-filters [aria-pressed=true]{background:var(--por-soft);font-weight:625;font-variation-settings:'opsz' 8,'wght' 625}
 .por-plus-menu-filters [aria-pressed=true]:hover{background:var(--por-selected)}
+/* Keep dark selection above 3:1 against the menu surface. */
+body[data-theme=dark] .por-plus-menu-filters [aria-pressed=true]{background:#6f6f6f;color:var(--f-color-neutral-99)}
 .por-plus-menu-scroll-edge{position:absolute;top:0;bottom:0;z-index:2;display:flex;align-items:center;width:48px;pointer-events:none}
 .por-plus-menu-scroll-edge[hidden]{display:none}
 .por-plus-menu-scroll-edge--next{right:8px;justify-content:flex-end;background:linear-gradient(to right,transparent,var(--por-panel) 65%)}
