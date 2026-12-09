@@ -2620,6 +2620,7 @@ body[data-theme=dark] .por-shell--detail{--por-detail-bg:var(--por-bg);--por-bor
 .por-status-trigger:hover .por-status-tooltip,.por-status-trigger:focus-visible .por-status-tooltip{display:block}
 .por-status-trigger.tooltip-dismissed .por-status-tooltip{display:none}
 .por-pdp .por-detailgrid{font-size:12px;line-height:16px;margin:12px 0 0}
+.por-detailgrid--categorized{grid-template-columns:repeat(4,minmax(0,1fr))}
 .por-pdp .por-detailgrid dt{font-weight:600;font-variation-settings:'opsz' 8,'wght' 600}
 .por-pdp .por-legal{padding:24px 0 0}
 .por-pdp--skill .por-sectionhead{margin:0 0 12px}
@@ -3273,7 +3274,7 @@ body[data-por-keyboard-intent=tab] .word-composer:has(textarea:focus-visible){ou
 .por-tool-account-info{min-width:0;overflow-wrap:anywhere}
 .por-tool-account-info strong{font-weight:600}
 .por-tool-account-state{color:var(--por-secondary)}
-.por-tool-mcp .por-tool-endpoint{max-width:100%;margin-left:0;font-family:PORSegoe,'Segoe UI',sans-serif;font-size:var(--f-typography-fontSize-14);line-height:20px;font-weight:420;font-variation-settings:'opsz' 8,'wght' 420;overflow-wrap:anywhere;white-space:normal}
+.por-tool-mcp .por-tool-endpoint{max-width:100%;margin-left:0;padding:0;border-radius:0;background:transparent;font-family:PORSegoe,'Segoe UI',sans-serif;font-size:var(--f-typography-fontSize-14);line-height:20px;font-weight:420;font-variation-settings:'opsz' 8,'wght' 420;overflow-wrap:anywhere;white-space:normal}
 .por-tool-permissions h2{font-size:var(--f-typography-fontSize-16);line-height:22px;font-weight:600}
 .por-tool-intro p{margin-top:4px;color:var(--por-secondary)}
 .por-tool-groups{display:flex;flex-direction:column;gap:12px}
@@ -4410,7 +4411,7 @@ exports.idealToolPermissionStyles = `
 .por-tool-account-info{min-width:0;overflow-wrap:anywhere}
 .por-tool-account-info strong{font-weight:600}
 .por-tool-account-state{color:var(--por-secondary)}
-.por-tool-mcp .por-tool-endpoint{max-width:100%;margin-left:0;font-family:PORSegoe,'Segoe UI',sans-serif;font-size:var(--f-typography-fontSize-14);line-height:20px;font-weight:420;font-variation-settings:'opsz' 8,'wght' 420;overflow-wrap:anywhere;white-space:normal}
+.por-tool-mcp .por-tool-endpoint{max-width:100%;margin-left:0;padding:0;border-radius:0;background:transparent;font-family:PORSegoe,'Segoe UI',sans-serif;font-size:var(--f-typography-fontSize-14);line-height:20px;font-weight:420;font-variation-settings:'opsz' 8,'wght' 420;overflow-wrap:anywhere;white-space:normal}
 .por-tool-permissions h2{font-size:var(--f-typography-fontSize-16);line-height:22px;font-weight:600}
 .por-tool-intro p{margin-top:4px;color:var(--por-secondary)}
 .por-tool-groups{display:flex;flex-direction:column;gap:12px}
@@ -5276,7 +5277,8 @@ function mountIdeal(assets, options = {}) {
         if (!event.metaKey && !event.ctrlKey && !event.altKey && !['Shift', 'Control', 'Alt', 'Meta'].includes(event.key))
             document.body.dataset.porInputModality = 'keyboard';
     }, true);
-    const namespace = options.profile === 'connections' ? 'idealConnections' : 'ideal';
+    const connectedFigmaEntry = options.entry === 'figma-connected';
+    const namespace = connectedFigmaEntry ? 'idealFigmaConnected' : options.profile === 'connections' ? 'idealConnections' : 'ideal';
     const key = namespace + ':state:1';
     let state;
     let error = '';
@@ -5293,6 +5295,7 @@ function mountIdeal(assets, options = {}) {
         { id: 'signInToast', label: 'Sign in toast', description: 'Use redirect and connected notifications instead of the consent-card step.' },
         { id: 'connectMessage', label: 'Connect message', description: 'Show detail-page messages for unverified, expired and unconnected accounts.' },
         { id: 'connectorManagement', label: 'Connector Management', description: 'Open full-page tool permissions from Manage or the connected connector card.' },
+        { id: 'manageAccount', label: 'Manage account', description: 'Show account details and Disconnect/Reconnect in the full-page Manage overflow. Off shows Disconnect upfront without an Account section.' },
         { id: 'composerNudge', label: 'Composer nudge', description: 'Suggest enabling disabled plugins named in the draft and turn enabled names into invocations.' },
         { id: 'ciqUpdated', label: 'CIQ updated', description: 'Show disabled and unacquired plugins, plugin-first search, and Add, Enable, Connect or Reconnect actions in Add content and @mentions.' },
         { id: 'plusMenu', label: '+ menu', description: 'Open the Add content palette below the composer: acquired plugins in Added order with pins first, then turned-off plugins with Enable, then unacquired plugins A–Z.' },
@@ -5300,10 +5303,10 @@ function mountIdeal(assets, options = {}) {
         { id: 'connectorPrompts', label: 'Connector prompts', description: 'Show plugin prompts on detail pages, below the composer and in Prompt Lab. Off keeps standard chat prompts and an agent-only prompt library.' },
     ];
     const variantKey = namespace + ':variants:1';
-    const defaultVariants = { storeBanner: false, signInToast: true, connectMessage: true, connectorManagement: true, composerNudge: true, ciqUpdated: true, plusMenu: false, inlineNudges: true, connectorPrompts: true };
+    const defaultVariants = { storeBanner: false, signInToast: true, connectMessage: true, connectorManagement: true, manageAccount: false, composerNudge: true, ciqUpdated: true, plusMenu: false, inlineNudges: true, connectorPrompts: true };
     function initialVariants() {
         const initial = { ...defaultVariants };
-        if (options.profile === 'connections') {
+        if (options.profile === 'connections' || connectedFigmaEntry) {
             for (const { id } of variantOptions)
                 initial[id] = id === 'connectMessage' || id === 'connectorManagement';
         }
@@ -5312,7 +5315,7 @@ function mountIdeal(assets, options = {}) {
     let variants = initialVariants();
     let variantError = '';
     try {
-        const raw = localStorage.getItem(variantKey);
+        const raw = connectedFigmaEntry ? null : localStorage.getItem(variantKey);
         if (raw !== null) {
             const saved = JSON.parse(raw);
             if (!saved || typeof saved !== 'object' || Array.isArray(saved))
@@ -5332,7 +5335,7 @@ function mountIdeal(assets, options = {}) {
         variants = initialVariants();
         variantError = 'Saved variants could not be loaded. Default feature settings are restored until you choose new settings.';
     }
-    let view = new URLSearchParams(location.search).get('view') || 'directory';
+    let view = new URLSearchParams(location.search).get('view') || (connectedFigmaEntry ? 'detail' : 'directory');
     let codeShell = view === 'code' || new URLSearchParams(location.search).get('shell') === 'code';
     let current = new URLSearchParams(location.search).get('plugin') || 'figma';
     let permissionsConnector = new URLSearchParams(location.search).get('connector') || '';
@@ -5492,12 +5495,21 @@ function mountIdeal(assets, options = {}) {
             error = 'Your changes could not be saved in this browser. Check storage access before reloading.';
         }
     };
-    if (!error && (state.connectionExamplesVersion !== 2 || state.addedOrderVersion !== 1)) {
+    if (!error && (state.connectionExamplesVersion !== 2 || state.addedOrderVersion !== 1 || connectedFigmaEntry)) {
         if (state.connectionExamplesVersion !== 2)
             (0, _idealModel_1.porInitializeConnectionExamples)(state);
         if (state.addedOrderVersion !== 1) {
             state.pinned = [];
             state.addedOrderVersion = 1;
+        }
+        if (connectedFigmaEntry) {
+            const figma = _idealModel_1.porCatalog.find(plugin => plugin.id === 'figma');
+            if (!figma?.connectors?.length)
+                throw new Error('Connected Figma entry requires its connector.');
+            (0, _idealModel_1.porRecordAcquisition)(state, figma.id);
+            state.disabled = state.disabled.filter(id => id !== figma.id);
+            for (const connector of figma.connectors)
+                state.connections[(0, _idealModel_1.porConnectionKey)(figma, connector)] = 'connected';
         }
         save();
     }
@@ -5953,9 +5965,9 @@ function mountIdeal(assets, options = {}) {
         return `<article class="por-pdp ${skill ? 'por-pdp--skill' : ''}" aria-label="${escape(title)}"><header class="por-pdphead">${skill ? logo({ ...p, id: p.id + '-skill', logo: 'skill' }) : logo(p)}<div class="por-pdpidentity"><h1>${escape(title)}</h1><small>${skill ? `From <button class="por-link-button" data-detail="${p.id}">${escape(p.name)}</button>` : 'Created by ' + escape(p.publisher)}</small><div class="por-pdpactions">${primaryAction}${skill ? '' : `${action('share', 'Share', 'share')}${selected(p) ? action('pin', state.pinned.includes(p.id) ? 'Unpin ' + p.name : 'Pin ' + p.name, 'pin', `data-plugin="${p.id}" aria-pressed="${state.pinned.includes(p.id)}"`) : ''}`}</div></div>${selected(p) && !skill ? switchControl(p) : ''}${skill ? '' : action('plugin-menu', 'More options', 'more', `data-plugin="${p.id}" aria-haspopup="menu"`)}</header>${(0, _idealModel_1.porRequiresAccess)(p) ? '<p class="por-access-note" role="status">Access to this agent must be provided by your organization.</p>' : ''}
       ${skill ? '' : connectionReminder(p) + meta(p, false)}
       ${skill ? `<p>${escape(skill.description)}</p><section class="por-pdpsection"><div class="por-sectionhead"><h2>Instructions</h2></div><div class="por-instructions"><h3>Description</h3><p>${escape(skill.description)}</p><h3>When to Use</h3><ul><li>When a task calls for ${escape(skill.name.toLowerCase())}</li><li>When the user explicitly asks Cowork to use "${escape(skill.name)}"</li></ul><h3>When NOT to Use</h3><ul><li>Do NOT use this skill for tasks outside its stated purpose above.</li><li>Prefer a more specific skill if one exists for the exact task.</li></ul><h3>How to Run</h3><code>${escape(skill.name.toLowerCase().replaceAll(' ', '-'))}</code><p>Results are returned inline in the conversation; nothing is written back automatically.</p><h3>Output Format</h3><p>Confirm what was done, e.g. "Ran ${escape(skill.name)} and found 3 relevant results."</p></div></section>` : `<div class="por-about"><strong>${escape(p.description)}</strong><p class="${aboutExpanded ? 'expanded' : ''}">${escape(p.about || p.description)}</p><button data-action="about" aria-expanded="${aboutExpanded}">${aboutExpanded ? 'Less' : 'More'}</button></div>
-      ${agentsSection(p)}${p.connectors?.length ? sourceRow(p) : ''}${skillsSection(p)}
-      ${(0, _idealModel_1.porCapabilities)(p).join() === 'Skills' && p.skills?.length === 1 ? `<section class="por-pdpsection"><h2>Instructions</h2><p>${escape(p.skills[0].description)} Review the output before taking action.</p></section>` : ''}${tryPromptsSection(p)}`}
-      <section class="por-pdpsection"><h2>Details</h2><dl class="por-detailgrid">${[['Created by', p.publisher], ['Version', p.version || '2.1.3'], ['Price', 'Free to add and use.']].map(([a, b]) => `<div><dt>${a}</dt><dd>${escape(b)}</dd></div>`).join('')}</dl></section>
+      ${tryPromptsSection(p)}${agentsSection(p)}${p.connectors?.length ? sourceRow(p) : ''}${skillsSection(p)}
+      ${(0, _idealModel_1.porCapabilities)(p).join() === 'Skills' && p.skills?.length === 1 ? `<section class="por-pdpsection"><h2>Instructions</h2><p>${escape(p.skills[0].description)} Review the output before taking action.</p></section>` : ''}`}
+      <section class="por-pdpsection"><h2>Details</h2><dl class="por-detailgrid${skill ? '' : ' por-detailgrid--categorized'}">${[['Created by', p.publisher], ['Version', p.version || '2.1.3'], ['Price', 'Free to add and use.'], ...(!skill ? [['Category', (0, _idealModel_1.porPluginCategories)(p.id).join(', ')]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${escape(b)}</dd></div>`).join('')}</dl></section>
       <footer class="por-legal">By using ${escape(title)}, you agree to the <a href="#privacy" data-policy="privacy policy">privacy policy</a>, <a href="#terms" data-policy="terms of use">terms of use</a>, and <a href="#permissions" data-policy="permissions">permissions</a>.</footer></article>`;
     }
     function connectionReminder(p) {
@@ -6093,7 +6105,11 @@ function mountIdeal(assets, options = {}) {
         const accountInfo = !isConnected ? `<p class="por-tool-account-state">${connectionLabels[state.connections[context.key] || 'absent']}</p>` :
             connector.auth === 'none' ? '<p>No account is required for this connector.</p>' :
                 '<div class="por-tool-account-info"><strong>Elvia</strong><p>elvia@example.com</p></div>';
-        return `<article class="por-tool-permissions" aria-label="${escape(connector.name)} tool permissions"><header class="por-pdphead por-tool-permissions-header">${logo({ ...plugin, logo: connector.logo || plugin.logo })}<div class="por-pdpidentity"><h1 tabindex="-1">${escape(connector.name)}</h1><small>Created by ${escape(plugin.publisher)}</small><div class="por-pdpactions">${button('try', 'Try it', 'primary', `data-plugin="${plugin.id}"`)}</div></div>${action('tool-menu', 'More actions for ' + connector.name, 'more', `aria-haspopup="menu" aria-expanded="false" ${busy ? 'disabled' : ''}`)}</header><div class="por-tool-about">${connectorDescriptionMarkup(connector.description, context.key + ':detail', true)}</div><section class="por-tool-connection-section por-tool-account" aria-labelledby="porAccountHeading"><h2 id="porAccountHeading">Account</h2>${accountInfo}</section><section class="por-tool-permissions-content" aria-labelledby="porToolsHeading"><div class="por-tool-intro"><h2 id="porToolsHeading">Tools</h2>${isConnected ? '<p>Write tools need user approval by default and read tools are always allowed. These settings apply to Copilot Chat only.</p>' : ''}</div>${isConnected ? `<div class="por-tool-groups">${toolPermissionGroups(context)}</div>` : `<p class="por-tool-empty">Connect ${escape(connector.name)} to view and manage its tool permissions.</p>${button('tool-connect', 'Connect ' + escape(connector.name), 'primary')}`}</section><section class="por-tool-connection-section por-tool-mcp" aria-labelledby="porMcpHeading"><h2 id="porMcpHeading">MCP URL</h2><div><span class="por-endpoint por-tool-endpoint" title="${connector.endpoint ? 'Connector endpoint' : 'Sample endpoint · No requests are sent'}">${escape((0, _idealModel_1.porConnectorEndpoint)(plugin, connector))}</span></div></section></article>`;
+        const headerAction = variants.manageAccount
+            ? action('tool-menu', 'More actions for ' + connector.name, 'more', `aria-haspopup="menu" aria-expanded="false" ${busy ? 'disabled' : ''}`)
+            : button('tool-disconnect', icon('disconnect') + 'Disconnect', 'secondary', `${busy || !isConnected || plugin.builtin ? 'disabled' : ''} title="${plugin.builtin ? 'Automatically connected by your workspace' : !isConnected ? 'Not connected' : 'Disconnect'}"`);
+        const accountSection = variants.manageAccount ? `<section class="por-tool-connection-section por-tool-account" aria-labelledby="porAccountHeading"><h2 id="porAccountHeading">Account</h2>${accountInfo}</section>` : '';
+        return `<article class="por-tool-permissions" aria-label="${escape(connector.name)} tool permissions"><header class="por-pdphead por-tool-permissions-header">${logo({ ...plugin, logo: connector.logo || plugin.logo })}<div class="por-pdpidentity"><h1 tabindex="-1">${escape(connector.name)}</h1><small>Created by ${escape(plugin.publisher)}</small><div class="por-pdpactions">${button('try', 'Try it', 'primary', `data-plugin="${plugin.id}"`)}</div></div>${headerAction}</header><div class="por-tool-about">${connectorDescriptionMarkup(connector.description, context.key + ':detail', true)}</div>${accountSection}<section class="por-tool-connection-section por-tool-mcp" aria-labelledby="porMcpHeading"><h2 id="porMcpHeading">MCP URL</h2><div><span class="por-endpoint por-tool-endpoint" title="${connector.endpoint ? 'Connector endpoint' : 'Sample endpoint · No requests are sent'}">${escape((0, _idealModel_1.porConnectorEndpoint)(plugin, connector))}</span></div></section><section class="por-tool-permissions-content" aria-labelledby="porToolsHeading"><div class="por-tool-intro"><h2 id="porToolsHeading">Tools</h2>${isConnected ? '<p>Write tools need user approval by default and read tools are always allowed. These settings apply to Copilot Chat only.</p>' : ''}</div>${isConnected ? `<div class="por-tool-groups">${toolPermissionGroups(context)}</div>` : `<p class="por-tool-empty">Connect ${escape(connector.name)} to view and manage its tool permissions.</p>${button('tool-connect', 'Connect ' + escape(connector.name), 'primary')}`}</section></article>`;
     }
     function openToolPermissions(pluginId, connectorId) {
         const plugin = find(pluginId);
@@ -9933,7 +9949,7 @@ function mountIdeal(assets, options = {}) {
         storedScroll.set(routeKey(), app.querySelector('.por-main')?.scrollTop || 0);
         const params = new URLSearchParams(location.search);
         chatMode = params.get('mode') === 'cowork' ? 'Cowork' : 'Chat';
-        view = params.get('view') || 'directory';
+        view = params.get('view') || (connectedFigmaEntry ? 'detail' : 'directory');
         codeShell = view === 'code' || params.get('shell') === 'code';
         current = params.get('plugin') || 'figma';
         permissionsConnector = params.get('connector') || '';
@@ -10133,6 +10149,12 @@ function mountIdeal(assets, options = {}) {
                 }
             }
         }
+        else if (option.id === 'manageAccount') {
+            if (view === 'permissions') {
+                closeMenu(false);
+                renderInPlace();
+            }
+        }
         else if (option.id === 'connectorPrompts') {
             if (!variants.connectorPrompts && connectionFlow?.tryPrompt !== undefined) {
                 cancelConnection(false);
@@ -10141,7 +10163,7 @@ function mountIdeal(assets, options = {}) {
             else {
                 app.querySelector('.por-try-prompts')?.remove();
                 if (view === 'detail' && variants.connectorPrompts) {
-                    app.querySelector('.por-detailgrid')?.closest('section')?.insertAdjacentHTML('beforebegin', tryPromptsSection(find()));
+                    app.querySelector('.por-about')?.insertAdjacentHTML('afterend', tryPromptsSection(find()));
                 }
                 refreshComposerPrompts(true);
                 if (ciq)
