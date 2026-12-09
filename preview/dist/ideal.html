@@ -4498,7 +4498,10 @@ function mountIdealPromptLab(dialog, options) {
         { id: 'shared-handoff', title: 'Prepare a design handoff', text: 'Prepare a concise briefing for the design handoff, with decisions, open questions, and next steps.', by: 'Shared by Design team', topic: 'Create', department: 'Product' },
         { id: 'shared-review', title: 'Review project risks', text: 'Summarize open project risks and recommend next steps with owners and dependencies.', by: 'Shared by Project team', topic: 'Analyze', department: 'Operations' },
     ];
-    let view = 'suggested', topicsOpen = false, pluginsOpen = true, allPlugins = false, allTopics = false;
+    const initialSource = options.initialPluginId ? sources.find(source => source.id === 'plugin:' + options.initialPluginId) : undefined;
+    if (options.initialPluginId && !initialSource)
+        throw new Error('Unknown prompt-library plugin: ' + options.initialPluginId);
+    let view = initialSource?.id || 'suggested', topicsOpen = false, pluginsOpen = true, allPlugins = initialSource !== undefined && sources.indexOf(initialSource) >= 5, allTopics = false;
     let query = '', topic = '', department = '', menu = null, menuTrigger = null;
     const host = document.createElement('div');
     host.className = 'por-lab-body';
@@ -4679,7 +4682,9 @@ function mountIdealPromptLab(dialog, options) {
     dialog.addEventListener('keydown', onKey, true);
     host.addEventListener('scroll', onScroll, true);
     window.addEventListener('resize', onScroll);
-    render();
+    render(initialSource ? `[data-lab-view="${initialSource.id}"]` : undefined);
+    if (initialSource)
+        host.querySelector('[aria-current=page]')?.scrollIntoView({ block: 'nearest' });
     return () => {
         closeMenu();
         dialog.removeEventListener('click', onClick);
@@ -7026,9 +7031,9 @@ function mountIdeal(assets, options = {}) {
             invocationObserver.observe(invocation);
         refreshComposerPrompts();
     }
-    function starterPrompts(name, prompts, agent = false) {
-        const visible = moreAgentPrompts ? prompts : prompts.slice(0, 3);
-        return `<section id="porStarterPrompts" class="por-plugin-prompts ${agent ? 'por-agent-prompts' : 'por-starters por-starters--plugin'}" aria-label="${escape(name)} starter prompts" data-figma-node="I2119:237899;229:58239;2119:237826">${visible.map(([title, prompt]) => `<button class="por-plugin-prompt" data-prompt="${escape(prompt)}" title="${escape(prompt)}"><strong>${escape(title)}</strong><span>${escape(prompt)}</span></button>`).join('')}${prompts.length > 3 ? `<button class="por-prompts-more" data-action="agent-prompts" aria-expanded="${moreAgentPrompts}" aria-controls="porStarterPrompts">${moreAgentPrompts ? 'Fewer prompts' : 'More prompts'}<span class="por-starter-chevron-slot">${icon('starter-chevron', 'por-starter-chevron')}</span></button>` : ''}</section>`;
+    function starterPrompts(name, prompts, agent = false, pluginId) {
+        const visible = !pluginId && moreAgentPrompts ? prompts : prompts.slice(0, 3);
+        return `<section id="porStarterPrompts" class="por-plugin-prompts ${agent ? 'por-agent-prompts' : 'por-starters por-starters--plugin'}" aria-label="${escape(name)} starter prompts" data-figma-node="I2119:237899;229:58239;2119:237826">${visible.map(([title, prompt]) => `<button class="por-plugin-prompt" data-prompt="${escape(prompt)}" title="${escape(prompt)}"><strong>${escape(title)}</strong><span>${escape(prompt)}</span></button>`).join('')}${prompts.length > 3 ? `<button class="por-prompts-more" data-action="${pluginId ? 'starter-menu' : 'agent-prompts'}" ${pluginId ? `data-plugin="${escape(pluginId)}" aria-haspopup="dialog"` : `aria-expanded="${moreAgentPrompts}" aria-controls="porStarterPrompts"`}>${!pluginId && moreAgentPrompts ? 'Fewer prompts' : 'More prompts'}<span class="por-starter-chevron-slot">${icon('starter-chevron', 'por-starter-chevron')}</span></button>` : ''}</section>`;
     }
     function agentHome(docked = false) {
         const p = find(selectedChat || current);
@@ -7048,7 +7053,12 @@ function mountIdeal(assets, options = {}) {
             return [['Condense text', 'Turn this long text into concise bullet points'], ['Extract key points', 'Pull out the key points from this document'], ['Summarize a thread', 'Summarize this email thread as bullet points'], ['Prepare an overview', 'Turn these notes into an overview with decisions and open questions.']];
         return [["Summarize what's new", `Summarize what's new in ${p.name} and flag anything that needs my attention.`], ['Look something up', `Look something up in ${p.name} and bring back what you find.`], ['Prepare a briefing', `Prepare a briefing from the supplied ${p.name} context with key findings and open questions.`], ['Plan next steps', `Suggest next steps from the supplied ${p.name} context without making any changes.`]];
     }
-    function openPromptLab() {
+    function openPromptLab(pluginId) {
+        const plugins = _idealModel_1.porCatalog.filter(plugin => selected(plugin) && !(0, _idealModel_1.porRequiresAccess)(plugin));
+        if (pluginId && (!variants.connectorPrompts || !plugins.some(plugin => plugin.id === pluginId))) {
+            toast('Plugin prompts unavailable', 'This plugin is no longer available in Prompt Lab. Open the library to browse available prompts.');
+            return;
+        }
         closeCIQ();
         modal('Prompt Lab', '');
         const dialog = document.getElementById('porDialog');
@@ -7056,7 +7066,8 @@ function mountIdeal(assets, options = {}) {
         const returnFocus = dialog.onclose;
         const dispose = (0, _idealPromptLab_1.mountIdealPromptLab)(dialog, {
             connectorPrompts: variants.connectorPrompts,
-            plugins: _idealModel_1.porCatalog.filter(plugin => selected(plugin) && !(0, _idealModel_1.porRequiresAccess)(plugin)),
+            plugins,
+            ...(pluginId ? { initialPluginId: pluginId } : {}),
             prompts: pluginPrompts, enabled, icon,
             onTry: (prompt, pluginId, agentId) => {
                 const plugin = pluginId ? find(pluginId) : null;
@@ -7078,7 +7089,7 @@ function mountIdeal(assets, options = {}) {
                         throw new Error('Unknown prompt-library agent: ' + agentId);
                     composerAgent = { key: `${plugin.id}:Agent:${agent.id}`, pluginId: plugin.id, kind: 'Agent', itemId: agent.id, label: agent.name, description: agent.description };
                 }
-                else if (plugin) {
+                else if (plugin && selectedChat !== plugin.id) {
                     draft = plugin.name + ' ' + prompt;
                     draftMentions.push({ key: 'mention' + ++mentionSequence, sequence: mentionSequence, pluginId: plugin.id, kind: 'Plugin', itemId: '', label: plugin.name, description: plugin.description, start: 0, end: plugin.name.length });
                 }
@@ -7105,7 +7116,7 @@ function mountIdeal(assets, options = {}) {
     }
     function composerPromptContent(mentioned) {
         if (mentioned)
-            return starterPrompts(mentioned.name, pluginPrompts(mentioned));
+            return starterPrompts(mentioned.name, pluginPrompts(mentioned), false, mentioned.id);
         if (messages.length || variants.connectorPrompts && pdpPromptSelected)
             return '';
         if (view === 'agent') {
@@ -7116,12 +7127,12 @@ function mountIdeal(assets, options = {}) {
             const prompts = agent.prompts.map((prompt, index) => [
                 agent.promptTitles?.[index] || p.skills?.[index]?.name || ['Explore a task', 'Review and compare', 'Prepare next steps', 'Go further'][index % 4], prompt,
             ]);
-            return starterPrompts(agent.name, prompts, true);
+            return starterPrompts(agent.name, prompts, true, variants.connectorPrompts ? p.id : undefined);
         }
         const p = variants.connectorPrompts && selectedChat ? find(selectedChat) : null;
         const starters = p ? pluginPrompts(p) :
             [['Suggested', 'Summarize the Northwind launch status and flag anything that needs my attention.'], ['File Insights', 'Review the Northwind launch brief and highlight its key insights.'], ['Inbox Triage', 'Triage my sample inbox and highlight messages that need a reply.'], ['People Search', 'Help me find the right people for the Northwind launch review.']];
-        return p ? starterPrompts(p.name, starters) : chatMode === 'Cowork' ? coworkStarters() : `<div class="por-starters">${starters.map(([a, b], i) => `<button data-prompt="${escape(b)}" title="${escape(b)}">${i === 0 ? microsoftMark : ''}<span>${escape(a)}</span></button>`).join('')}<button class="por-prompt-lab" data-action="starter-menu" aria-haspopup="dialog">Prompt Lab</button></div>`;
+        return p ? starterPrompts(p.name, starters, false, p.id) : chatMode === 'Cowork' ? coworkStarters() : `<div class="por-starters">${starters.map(([a, b], i) => `<button data-prompt="${escape(b)}" title="${escape(b)}">${i === 0 ? microsoftMark : ''}<span>${escape(a)}</span></button>`).join('')}<button class="por-prompt-lab" data-action="starter-menu" aria-haspopup="dialog">Prompt Lab</button></div>`;
     }
     function composerPromptSlot() {
         const plugin = mentionedPromptPlugin();
@@ -9227,7 +9238,7 @@ function mountIdeal(assets, options = {}) {
             document.getElementById('porDraft').focus();
         }
         else if (name === 'starter-menu')
-            openPromptLab();
+            openPromptLab(el.dataset.plugin || undefined);
         else if (name === 'cowork-show-more')
             modal('Try these first', `<p class="por-demo-note">Sample Cowork tasks. Review drafts before taking action.</p><div class="por-cowork-tasklist">${coworkPrompts.map(item => `<button class="por-search-result" data-prompt="${escape(item.prompt)}">${item.title}</button>`).join('')}<button class="por-search-result" data-prompt="Prepare a weekly project briefing with progress, risks, and next steps.">Prepare a weekly project briefing</button></div>`);
         else if (name === 'workspace-search' || name === 'session-search')
